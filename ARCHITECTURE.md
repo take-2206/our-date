@@ -5,8 +5,11 @@ The app remains a no-build static web app. JavaScript files are loaded as classi
 ## File ownership
 
 - `index.html` — document shell, SVG symbols, and ordered asset loading only.
-- `css/styles.css` — shared theme, layout, and component styles.
-- `js/core.js` — translations, Supabase configuration, shared state, and common helpers.
+- `css/styles-foundation.css` — compatibility foundation preserved from the original stylesheet.
+- `css/styles.css` — active shared components and page-specific additions.
+- `css/theme-cozy.css` — final design tokens and cozy-theme overrides.
+- `js/translations.js` — Vietnamese and English interface copy.
+- `js/core.js` — Supabase configuration, shared state, and common helpers.
 - `js/pages/auth.js` — sign-in and registration page.
 - `js/pages/calendar.js` — calendar and days-together card.
 - `js/pages/details.js` — date details and todo rendering.
@@ -20,9 +23,16 @@ The app remains a no-build static web app. JavaScript files are loaded as classi
 - `js/interactions.js` — delegated DOM event handlers and note drag/resize behavior.
 - `js/data.js` — Supabase mapping, reads, writes, authentication, and realtime setup.
 - `js/push.js` — web-push subscription behavior.
+- `js/accessibility.js` — modal focus management and connection announcements.
 - `js/app.js` — startup and service-worker registration.
 
 Keep `js/app.js` last in the script list because it starts the application after every dependency has loaded.
+
+## Automated checks
+
+Run `npm test` before deployment. The project check keeps the app version and generated service-worker asset list synchronized. Playwright exercises the fixed navigation and modal behavior at four representative viewport sizes.
+
+Database changes belong in `supabase/migrations` and are applied in filename order with `supabase db push`.
 
 ## Background push deployment
 

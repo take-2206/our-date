@@ -191,7 +191,9 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
             addEventListener('online', () => checkForUpdate(true));
             checkForUpdate(true);
             setInterval(checkForUpdate, 30000);
-          } catch (x) {}
+          } catch (error) {
+            console.warn('[LoveSync] Service worker registration failed:', error);
+          }
         });
       }
 
