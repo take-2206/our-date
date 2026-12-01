@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <link rel="stylesheet" href="../../css/styles-foundation.css">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/theme-cozy.css">
+  </head>
+  <body>
+    <div id="app">
+      <div class="shell">
+        <main class="main">
+          <header class="top"><div><p class="mono sub">shared_calendar</p><h1>December 2026</h1></div></header>
+          <div class="seg cal-tabs"><button class="btn on">Calendar</button><button class="btn">All dates</button></div>
+          <section class="card cal" style="min-height:360px"></section>
+        </main>
+        <button class="fab" aria-label="Add">+</button>
+        <nav class="tb" aria-label="Main navigation">
+          <button class="t on"><span>Home</span></button><button class="t"><span>Planner</span></button>
+          <button class="t"><span>Notes</span></button><button class="t"><span>Games</span></button>
+          <button class="t"><span>Album</span></button><button class="t"><span>Settings</span></button>
+        </nav>
+      </div>
+    </div>
+    <div id="lt"></div>
+    <div id="app-status" class="app-status" role="status" aria-live="polite" hidden></div>
+    <button id="open-dialog">Open</button>
+    <script src="../../js/accessibility.js"></script>
+  </body>
+</html>
