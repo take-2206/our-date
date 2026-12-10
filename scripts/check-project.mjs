@@ -21,6 +21,7 @@ for (const asset of assetMatches) {
 }
 
 for (const asset of [
+  'img/bg/village-snow.webp',
   'img/bg/dark-room.webp',
   'img/bg/dark-room-wide.webp',
   'img/bg/room-christmas.webp',
