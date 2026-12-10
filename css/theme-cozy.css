@@ -277,16 +277,6 @@ body {
   height: max(68px, calc(var(--map-w) * .22));
 }
 
-/* Bật/tắt đèn: chạm vào đồng hồ trên nhà ở giữa */
-.room .room-lamp-toggle:not(.room-lamp-toggle--corner) { display: none; }
-.room .room-lamp-toggle.room-lamp-toggle--corner {
-  left: calc(50% + var(--map-w) * .095);
-  top: 37.2dvh;
-  width: 56px;
-  height: 56px;
-  transform: translate(-50%, -50%);
-  opacity: 0;
-}
 
 .room .pet-chat { width: min(100%, max(var(--map-w), 360px)); }
 

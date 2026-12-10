@@ -196,7 +196,7 @@ const me = () => (S.user && S.user.gender) || "f",
 const av = (g, z) =>
   `<span class="av" style="width:${z}px;height:${z}px"><img src="${g == "m" ? AVM : AVF}" alt="" onerror="avFail(this,'${g}')"></span>`;
 const coupleAvatar = () =>
-  '<img class="couple-avatar" src="./img/couple.png" alt="" aria-hidden="true">';
+  '<img class="couple-avatar" src="./img/couple.webp" alt="" aria-hidden="true">';
 // Nếu thiếu file ảnh: nữ dùng ảnh nhúng sẵn, nam dùng hình SVG vẽ sẵn
 function avFail(i, g) {
   i.onerror = null;

@@ -1,6 +1,10 @@
 {
   "name": "lovesync",
+<<<<<<< HEAD
   "version": "1.55.0",
+=======
+  "version": "1.54.0",
+>>>>>>> origin/main
   "private": true,
   "description": "A private shared space for couples.",
   "scripts": {

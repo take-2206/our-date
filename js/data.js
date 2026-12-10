@@ -686,7 +686,7 @@ function onPetTouch(p) {
           saveLocalPet();
         } catch (x) {
           saveLocalPet();
-          say('Bubble đã ẩn ở máy này. Hãy chạy supabase-pet.sql để đồng bộ thao tác xóa.');
+          say('Bubble đã ẩn ở máy này. Hãy chạy các migration Supabase mới nhất để đồng bộ thao tác xóa.');
         }
       }
       function savePetName(name) {
@@ -1110,4 +1110,4 @@ function onPetTouch(p) {
       }
       /* ===== THÔNG BÁO ĐẨY (Web Push) =====
          Dán khóa công khai VAPID (tạo bằng: npx web-push generate-vapid-keys) vào VAPID_PUBLIC.
-         Máy được đăng ký qua hàm save_push_subscription trong Supabase (xem supabase-push.sql). */
+         Máy được đăng ký qua hàm save_push_subscription trong migration Supabase core. */

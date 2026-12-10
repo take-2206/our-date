@@ -48,7 +48,7 @@ function vThrowGame() {
   const targetSrc = (i) => throwImageSrc(i, genders[i] == "m" ? "boy" : "girl");
 
   if (!THROW_GAME.open)
-    return `<button class="card throw-launch" type="button" data-a="throwOpen" aria-label="${esc(t("throwOpen"))}"><img src="./img/game1.png" alt=""><span><small class="mono">MINI GAME</small><b>${esc(t("throwTitle"))}</b><em>${esc(t("throwOpen"))} ↗</em></span>
+    return `<button class="card throw-launch" type="button" data-a="throwOpen" aria-label="${esc(t("throwOpen"))}"><img src="./img/game1.webp" alt=""><span><small class="mono">MINI GAME</small><b>${esc(t("throwTitle"))}</b><em>${esc(t("throwOpen"))} ↗</em></span>
 </button>`;
   return `<section class="card throw-card" aria-label="${esc(t("throwTitle"))}">
     <div class="throw-heading"><div><p class="mono sub">// MINI GAME</p><h2 class="px">${esc(t("throwTitle"))}</h2><p class="sub">${esc(t("throwHint"))}</p></div><div class="throw-heading-actions"><button class="btn b2 throw-reset" type="button" data-a="throwReset">${esc(t("throwReset"))}</button><button class="btn b2 throw-reset" type="button" data-a="throwClose">${esc(t("throwClose"))}</button></div></div>
@@ -90,7 +90,7 @@ function vGame() {
                 TTT.turn == "X" ? playerX : playerO,
               );
   if (!TTT.open)
-    return `<div class="main">${head(t("game"), t("gameSub"))}${vThrowGame()}<button class="card throw-launch ttt-launch" type="button" data-a="tttOpen" aria-label="${esc(t("tttOpen"))}"><img src="./img/game2.png" alt=""><span><small class="mono">TIC TAC TOE</small><b>${esc(t("tttOpen"))}</b><em>${esc(t("throwOpen"))} ↗</em></span></button></div>`;
+    return `<div class="main">${head(t("game"), t("gameSub"))}${vThrowGame()}<button class="card throw-launch ttt-launch" type="button" data-a="tttOpen" aria-label="${esc(t("tttOpen"))}"><img src="./img/game2.webp" alt=""><span><small class="mono">TIC TAC TOE</small><b>${esc(t("tttOpen"))}</b><em>${esc(t("throwOpen"))} ↗</em></span></button></div>`;
   return `<div class="main">${head(t("game"), t("gameSub"))}${vThrowGame()}
     ${
       !TTT.ready
@@ -154,7 +154,7 @@ function throwConnect(sb, coupleId) {
     })
     .subscribe((status) => {
       throwChannelStatus = status;
-      console.log("[throw] kênh", `throw:${id}`, "→", status);
+      if (THROW.debug) console.log("[throw] kênh", `throw:${id}`, "→", status);
     });
 }
 
