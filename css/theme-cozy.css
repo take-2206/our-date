@@ -13,6 +13,7 @@
   --ink: #6b4a3a;       /* chữ chính nâu đậm */
   --blue-soft: #c4daee;
   --shadow: 0 3px 0 rgba(122, 88, 72, 0.9);
+  --bottom-nav-clearance: calc(92px + env(safe-area-inset-bottom));
 }
 body {
   color: var(--ink);
@@ -63,6 +64,7 @@ body {
 .head-day-badge span { color: var(--pk2); }
 
 /* ----- Thanh tab dưới (giống thanh dưới của ảnh) ----- */
+.shell { padding-bottom: var(--bottom-nav-clearance); }
 .tb { background: var(--bg); border-top: 3px solid var(--line); }
 .t { color: var(--pk2); }
 .t.on { color: var(--pk); filter: none; }
@@ -78,7 +80,13 @@ body {
 
 /* ----- Modal, nút nổi, thẻ pet, lá thư ----- */
 .mod { background: var(--bg); color: var(--ink); border: 3px solid var(--line); box-shadow: var(--shadow); }
-.fab { background: var(--pk); color: #fff; border: 3px solid var(--line); box-shadow: var(--shadow); }
+.fab {
+  bottom: var(--bottom-nav-clearance);
+  background: var(--pk);
+  color: #fff;
+  border: 3px solid var(--line);
+  box-shadow: var(--shadow);
+}
 .ab-chip.on { background: var(--pk); color: #fff; }
 .pet-card { background: linear-gradient(rgba(255,244,227,.10), rgba(255,244,227,.18)), url("../img/pet/pet-bg-wide.png") center bottom / cover no-repeat; border: 3px solid var(--line); box-shadow: var(--shadow); }
 .pet-chat-bubble, .pet-reactions { background: var(--card); color: var(--ink); border: 2px solid var(--line); }
@@ -162,9 +170,32 @@ body {
 .room .pet-stage { position: absolute; left: 0; right: 0; top: 46vh; height: 30vh; overflow: visible; border-radius: 0; }
 .room .pet-walker { width: 104px; height: 136px; bottom: 6px; }
 .room .pet-character-image { filter: drop-shadow(0 4px 0 rgba(122, 88, 72, .25)); }
-.room .pet-chat-bubble { background: var(--card); color: var(--ink); border: 2.5px solid var(--line); border-radius: 18px; box-shadow: 0 2px 0 rgba(122, 88, 72, .9); }
+.room .pet-walker .pet-chat-bubble {
+  top: auto; right: auto; left: 50%; bottom: calc(100% - 6px);
+  transform: translateX(-50%);
+  justify-content: center;
+  width: max-content; min-width: 40px; min-height: 32px; max-width: 150px; max-height: none;
+  padding: 4px 10px; overflow: visible;
+  background: #fbfcff; color: #333866;
+  border: 3px solid #4a4f86; border-radius: 10px;
+  box-shadow: 0 4px 0 rgba(74, 79, 134, .28), inset 0 -3px 0 #dcd8f6;
+}
+/* đuôi chỉ xuống nhân vật */
+.room .pet-walker .pet-chat-bubble::after {
+  content: ""; position: absolute; left: 50%; bottom: -8px;
+  width: 10px; height: 10px; box-sizing: border-box;
+  transform: translateX(-50%) rotate(45deg);
+  background: #dcd8f6; border: solid #4a4f86; border-width: 0 3px 3px 0;
+}
+.room .pet-walker .pet-chat-bubble.is-text span {
+  max-width: 124px; overflow: hidden; white-space: normal; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  font-size: 12px; font-weight: 800; line-height: 1.3; text-align: center;
+}
+
+
 /* ô chat + cảm xúc nằm sát thanh menu dưới */
-.room .pet-chat { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(86px + env(safe-area-inset-bottom)); width: min(540px, 100%); padding: 0 12px; z-index: 4; }
+.room .pet-chat { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--bottom-nav-clearance) - 6px); width: min(540px, 100%); padding: 0 12px; z-index: 4; }
 .room .pet-chat .in { border-radius: 999px; }
 .room .pet-card .pet-chat .pet-text-form { grid-template-columns: minmax(0, 1fr) repeat(3, 40px); gap: 6px; }
 .room .pet-reactions { background: var(--card); border: 2.5px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
@@ -183,9 +214,29 @@ body {
 @media (min-width: 900px) {
   /* máy tính: giữ thanh menu ở đáy như điện thoại (không dùng thanh bên) */
   .tb { left: 0; right: 0; bottom: 0; top: auto; width: auto; height: auto; flex-direction: row; justify-content: center; gap: 4px; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); border-right: 0; border-top: 3px solid var(--line); }
-  .shell { padding-left: 0 !important; padding-bottom: 84px; }
+  .shell { padding-left: 0 !important; padding-bottom: var(--bottom-nav-clearance); }
   .shell:has(.room) { padding-bottom: 0; }
 }
+
+.app-status {
+  position: fixed;
+  z-index: 1000;
+  left: 50%;
+  bottom: var(--bottom-nav-clearance);
+  width: min(420px, calc(100% - 32px));
+  padding: 10px 14px;
+  transform: translateX(-50%);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+}
+.app-status.is-offline { border-color: #d66b5f; }
+.app-status[hidden] { display: none; }
 
 /* ===== NHÂN VẬT TO, ĐI KHẮP SÀN ===== */
 .room .pet-stage { top: 30%; bottom: 150px; height: auto; }
@@ -200,17 +251,64 @@ body {
 .seg.cal-tabs .btn.on { background: var(--pk); color: #fff; border-color: var(--line); }
 .seg.cal-tabs .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(122, 88, 72, .9); }
 
-/* ===== PHÒNG NGANG (máy tính / màn hình ngang) ===== */
-@media (orientation: landscape) and (min-width: 700px) {
-  .room { max-width: none; }
-  .room-bg { object-position: center bottom; }
-  .room .pet-card { padding-left: 24px; padding-right: 24px; }
-  .room .pet-stage { top: 56%; bottom: 150px; }
-  .room .pet-walker { width: 150px; height: 195px; }
-  .room .pet-chat { width: min(560px, 100%); }
+/* ===== NỀN LÀNG TUYẾT: 1 hình 941x1672, cao bằng màn hình =====
+   Mọi vị trí bên dưới tính theo hình, nên nhân vật luôn đứng trên quảng trường giữa. */
+.room {
+  --map-w: calc(100dvh * 941 / 1672); /* bề rộng thật của hình */
+  max-width: max(var(--map-w), 360px);
+  height: 100dvh;
 }
+.room-bg { object-position: center; transition: filter .3s; }
+
+
+/* Vùng đi bộ: quảng trường lát gạch ở giữa */
+.room .pet-stage {
+  position: fixed;
+  left: calc(50% - var(--map-w) * .17);
+  right: auto;
+  width: calc(var(--map-w) * .5);
+  top: 45.5dvh;
+  bottom: auto;
+  height: 19dvh;
+}
+/* Nhân vật nhỏ lại, co theo hình */
+.room .pet-walker {
+  width: max(52px, calc(var(--map-w) * .17));
+  height: max(68px, calc(var(--map-w) * .22));
+}
+
+/* Bật/tắt đèn: chạm vào đồng hồ trên nhà ở giữa */
+.room .room-lamp-toggle:not(.room-lamp-toggle--corner) { display: none; }
+.room .room-lamp-toggle.room-lamp-toggle--corner {
+  left: calc(50% + var(--map-w) * .095);
+  top: 37.2dvh;
+  width: 56px;
+  height: 56px;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+
+.room .pet-chat { width: min(100%, max(var(--map-w), 360px)); }
+
+
+/* ===== TUYẾT RƠI ===== */
+.room-snow { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.room-snow i { position: absolute; top: -10px; border-radius: 50%; background: #fff; box-shadow: 0 0 3px rgba(80, 100, 170, .8); animation: room-snow-fall linear infinite; }
+@keyframes room-snow-fall {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(14px, 52dvh); }
+  100% { transform: translate(-8px, 104dvh); }
+}
+@media (prefers-reduced-motion: reduce) { .room-snow { display: none; } }
+
+
+/* ===== MÁY TÍNH: nền ngang phủ kín màn hình ===== */
 @media (orientation: landscape) and (min-width: 900px) {
-  .room-lamp-toggle { width: 92px; height: 104px;opacity: 1;  }
-  .room .pet-walker { width: 220px; height: 286px; }
+  .room { max-width: none; }
+  .room-bg { object-fit: cover; object-position: center; }
+  .room .pet-stage { left: 35%; width: 30%; top: 45dvh; height: 22dvh; }
+  .room .pet-walker { width: 10dvh; height: 13dvh; }
+  .room .pet-chat { width: min(540px, 100%); }
 }
+
 

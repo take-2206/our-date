@@ -1,0 +1,18 @@
+{
+  "name": "lovesync",
+  "version": "1.55.0",
+  "private": true,
+  "description": "A private shared space for couples.",
+  "scripts": {
+    "assets:optimize": "node scripts/optimize-images.mjs",
+    "sw:generate": "node scripts/generate-sw-assets.mjs",
+    "check": "node scripts/check-project.mjs",
+    "test": "npm run check && playwright test",
+    "test:update": "playwright test --update-snapshots"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "http-server": "^14.1.1",
+    "sharp": "^0.35.6"
+  }
+}
