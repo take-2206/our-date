@@ -56,26 +56,49 @@
             ? `<div class="card ab-prog" role="status"><span>${t('phBusy')}</span><div class="ab-meter"><i style="width:${Math.round((upBusy.n / upBusy.total) * 100)}%"></i></div><span class="mono">${upBusy.n}/${upBusy.total}</span></div>`
             : '',
           entries = [...albums().map((name) => ({ name, key: name, photos: C.photos.filter((p) => p.album == name) })), ...(C.photos.some((p) => !p.album) ? [{ name: t('phUnsorted'), key: '__unfiled__', photos: C.photos.filter((p) => !p.album) }] : [])],
-          shelf = `<section class="ab-bookshelf" aria-label="${t('album')}">${entries.map((book, index) => {
-            const cover = book.photos.length ? pu(book.photos[0]) : '';
-            return `<button class="ab-book ab-book-tone-${colorIndex(book.key || book.name)}" type="button" data-a="albumSel" data-al="${esc(book.key)}" aria-label="${esc(book.name)} · ${book.photos.length} ${t('phMore')}"><span class="ab-book-face">${cover ? `<img class="ab-book-cover-image" src="${esc(cover)}" alt="" loading="lazy">` : `<span class="ab-book-cover-empty">${I.photo}</span>`}<span class="ab-book-cover-shade"></span><span class="ab-book-label">${esc(book.name)}</span><span class="ab-book-count">${book.photos.length} ${t('phMore')}</span><span class="ab-book-open-mark">${I.fwd}</span></span></button>`;
-          }).join('')}</section>`;
-        if (albumSel === null) return `<div class="main ab-main">${h}<div class="ab-act"><button class="btn b1" data-a="pick"${upBusy ? ' disabled' : ''}>${I.photo} ${t('phAdd')}</button></div>${prog}${shelf}${C.photos.length ? '' : `<div class="card ab-empty">${I.photo}<h2>${t('phNone')}</h2><p class="sub">${t('phNoneH')}</p></div>`}</div>`;
-        const list = phs(), total = list.length, bookTitle = albumSel == '__unfiled__' ? t('phUnsorted') : albumSel || t('phAll');
-        if (total && albumPage >= total) albumPage = total - 1;
-        const i = Math.max(0, Math.min(albumPage, total - 1)), cur = list[i];
-        const u = cur ? pu(cur) : '';
-        const backPhotos = [list[i + 2], list[i + 1]].filter(Boolean).map((photo, index) => {
-          const backUrl = pu(photo);
-          return `<div class="pv-stack-card pv-stack-card-${index + 1}" aria-hidden="true">${backUrl ? `<img src="${esc(backUrl)}" alt="" loading="lazy">` : ''}</div>`;
-        }).join('');
-        const anchors = cur && cur.date ? `<span class="ab-book-anchor" id="ad-${cur.date}"></span>` : '';
-        const turning = albumFlip ? list[albumFlip.from] : null,
-          turnUrl = turning ? pu(turning) : '',
-          turnOverlay = turning ? `<div class="al-turn al-turn--${albumFlip.direction}" aria-hidden="true"><div class="al-turn-face">${turnUrl ? `<img src="${esc(turnUrl)}" alt="">` : ''}</div><div class="al-turn-back"></div></div>` : '';
-        const stack = cur ? `<div class="al-stack"><div class="pv-stack">${backPhotos}${u ? `<button class="pv-stack-card pv-stack-current" type="button" data-a="albumPage" data-step="1" aria-label="${t('phNext')}"><img src="${esc(u)}" alt="${esc(cur.cap || '')}" onload="fitPhotoViewer(this)"></button>` : ''}${turnOverlay}</div></div>` : '';
-        const note = cur ? `<div class="al-note"><time>${fmt(cur.date, { day: 'numeric', month: 'long', year: 'numeric' })}</time>${cur.cap ? `<p>${esc(cur.cap)}</p>` : ''}${cur.place ? `<small>${I.pin} ${esc(cur.place)}</small>` : ''}</div>` : '';
-        const openBook = `<section class="ab-book-reading"><div class="ab-book-heading"><button class="ib" type="button" data-a="albumShelf" aria-label="${t('back')}" title="${t('back')}">${I.back}</button><div><h2>${esc(bookTitle)}</h2><p>${total} ${t('phMore')}</p></div></div>${total ? `${anchors}${stack}${note}<div class="ab-book-controls"><button class="ib" type="button" data-a="albumPage" data-step="-1" aria-label="${t('phPrev')}"${total < 2 ? ' disabled' : ''}>${I.back}</button><span>${i + 1} / ${total}</span><button class="ib" type="button" data-a="albumPage" data-step="1" aria-label="${t('phNext')}"${total < 2 ? ' disabled' : ''}>${I.fwd}</button><button class="ib" type="button" data-a="phDel" data-id="${cur.id}" aria-label="${t('phDel')}" title="${t('phDel')}">${I.trash}</button></div>` : `<div class="card ab-empty">${I.photo}<h2>${t('phNone')}</h2><p class="sub">${t('phNoneH')}</p></div>`}</section>`;
+          perRow = 5,
+          spines = entries.map((book) => {
+            const n = book.photos.length, h = 168 + (colorIndex(book.key + 'h') * 14), w = 46 + (colorIndex(book.key + 'w') * 4);
+            return `<button class="ab-spine ab-book-tone-${colorIndex(book.key || book.name)}" type="button" data-a="albumPeek" data-al="${esc(book.key)}" style="height:${h}px;width:${w}px" aria-label="${esc(book.name)} · ${n} ${t('phMore')}"><span class="ab-spine-title">${esc(book.name)}</span><span class="ab-spine-count">${n}</span></button>`;
+          }),
+          plus = `<button class="ab-spine ab-spine-new" type="button" data-a="pick" style="height:176px;width:44px"${upBusy ? ' disabled' : ''} aria-label="${t('phNewBook')}"><span class="ab-spine-title">+ ${t('phNewBook')}</span></button>`,
+          items = [...spines, plus],
+          rows = [];
+        for (let r = 0; r < items.length; r += perRow) rows.push(items.slice(r, r + perRow));
+        const shelf = `<section class="ab-bookcase" aria-label="${t('album')}">${rows.map((row) => `<div class="ab-shelf-row"><div class="ab-shelf-books">${row.join('')}</div><div class="ab-shelf-plank"></div></div>`).join('')}</section>`;
+        const peekBook = albumPeek != null ? entries.find((e) => e.key == albumPeek) : null;
+        const peek = peekBook ? (() => {
+          return `<div class="ab-peek" data-a="albumPeekClose" role="dialog" aria-modal="true" aria-label="${esc(peekBook.name)}"><div class="ab-peek-book ab-book-tone-${colorIndex(peekBook.key || peekBook.name)}" data-stop><div class="ab-peek-cover"><span class="ab-peek-label">${esc(peekBook.name)}</span></div></div><div class="ab-peek-title">${esc(peekBook.name)}</div><div class="ab-peek-actions"><button class="btn b2" type="button" data-a="albumPeekClose">${t('cancel')}</button><button class="btn b1" type="button" data-a="albumSel" data-al="${esc(peekBook.key)}">${t('phOpenBook')}</button></div></div>`;
+        })() : '';
+        if (albumSel === null) return `<div class="main ab-main">${h}<div class="ab-act"><button class="btn b1" data-a="pick"${upBusy ? ' disabled' : ''}>${I.photo} ${t('phAdd')}</button></div>${prog}${shelf}${peek}${C.photos.length ? '' : `<div class="card ab-empty">${I.photo}<h2>${t('phNone')}</h2><p class="sub">${t('phNoneH')}</p></div>`}</div>`;
+        const list = phs(), total = list.length, spreads = Math.max(1, Math.ceil(total / 2)),
+          bookTitle = albumSel == '__unfiled__' ? t('phUnsorted') : albumSel || t('phAll');
+        if (albumPage >= spreads) albumPage = spreads - 1;
+        const si = Math.max(0, albumPage), tone = colorIndex(albumSel || bookTitle);
+        // Một trang của cuốn album: ảnh + ngày/chú thích/địa điểm (photo có thể trống = trang trắng)
+        const leaf = (photo, side) => {
+          const flipTo = `data-a="albumPage" data-step="${side == 'r' ? 1 : -1}"`;
+          if (!photo) return `<div class="ab-real-page ab-real-page--${side} is-empty" ${flipTo}><span class="ab-real-watermark">${I.photo}</span></div>`;
+          const u = pu(photo);
+          return `<div class="ab-real-page ab-real-page--${side}" ${flipTo} title="${side == 'r' ? t('phNext') : t('phPrev')}"><div class="ab-real-photo">${u ? `<img src="${esc(u)}" alt="${esc(photo.cap || '')}" loading="lazy">` : I.photo}</div><div class="ab-real-note"><time>${fmt(photo.date, { day: 'numeric', month: 'long', year: 'numeric' })}</time>${photo.cap ? `<p>${esc(photo.cap)}</p>` : ''}${photo.place ? `<small>${I.pin} ${esc(photo.place)}</small>` : ''}</div><button class="ab-real-del" type="button" data-a="phDel" data-id="${photo.id}" aria-label="${t('phDel')}" title="${t('phDel')}">${I.trash}</button></div>`;
+        };
+        const L = (n) => list[n * 2], R = (n) => list[n * 2 + 1];
+        let leftPage = leaf(L(si), 'l'), rightPage = leaf(R(si), 'r'), turn = '';
+        if (albumFlip && total) {
+          const from = Math.floor(albumFlip.from);
+          if (albumFlip.direction == 'next') {
+            leftPage = leaf(L(from), 'l');
+            turn = `<div class="ab-turn ab-turn--next" aria-hidden="true"><div class="ab-turn-face">${leaf(R(from), 'r')}</div><div class="ab-turn-back">${leaf(L(si), 'l')}</div></div>`;
+          } else {
+            rightPage = leaf(R(from), 'r');
+            turn = `<div class="ab-turn ab-turn--prev" aria-hidden="true"><div class="ab-turn-face">${leaf(L(from), 'l')}</div><div class="ab-turn-back">${leaf(R(si), 'r')}</div></div>`;
+          }
+        }
+        const anchorPhoto = L(si) || R(si),
+          anchors = anchorPhoto && anchorPhoto.date ? `<span class="ab-book-anchor" id="ad-${anchorPhoto.date}"></span>` : '',
+          first = si * 2 + 1, last = Math.min(total, si * 2 + 2),
+          book = `<div class="ab-real-book ab-book-tone-${tone}${albumOpening ? ' is-opening' : ''}">${anchors}<div class="ab-real-pages">${leftPage}${rightPage}<span class="ab-real-fold"></span>${turn}</div></div>`;
+        const openBook = `<section class="ab-book-reading"><div class="ab-book-heading"><button class="ib" type="button" data-a="albumShelf" aria-label="${t('back')}" title="${t('back')}">${I.back}</button><div><h2>${esc(bookTitle)}</h2><p>${total} ${t('phMore')}</p></div></div>${total ? `${book}` : `<div class="card ab-empty">${I.photo}<h2>${t('phNone')}</h2><p class="sub">${t('phNoneH')}</p></div>`}</section>`;
         return `<div class="main ab-main">${h}<div class="ab-act"><button class="btn b1" data-a="pick"${upBusy ? ' disabled' : ''}>${I.photo} ${t('phAdd')}</button></div>${prog}${openBook}</div>`;
       }
       function vUp() {
