@@ -1,6 +1,6 @@
 {
   "name": "lovesync",
-  "version": "1.55.0",
+  "version": "1.58.0",
   "private": true,
   "description": "A private shared space for couples.",
   "scripts": {
@@ -11,7 +11,7 @@
     "test:update": "playwright test --update-snapshots"
   },
   "devDependencies": {
-    "@playwright/test": "^1.57.0",
+    "@playwright/test": "^1.58.0",
     "http-server": "^14.1.1",
     "sharp": "^0.35.6"
   }

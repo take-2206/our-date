@@ -220,7 +220,12 @@ function act(a, d, el) {
     pin.value = "";
     pin.click();
     return;
+  } else if (a == "albumPeek") {
+    albumPeek = d.al;
+  } else if (a == "albumPeekClose") {
+    albumPeek = null;
   } else if (a == "albumSel") {
+    albumPeek = null;
     albumSel = d.al || "";
     albumPage = 0;
     albumFlip = null;
@@ -233,7 +238,7 @@ function act(a, d, el) {
     albumFlip = null;
   } else if (a == "albumPage") {
     const photos = C.photos.filter((p) => albumSel == '__unfiled__' ? !p.album : !albumSel || p.album == albumSel),
-      total = photos.length,
+      total = Math.ceil(photos.length / 2),
       step = Math.sign(Number(d.step || 0));
     if (total > 1 && step) {
       // Vòng tròn: qua ảnh cuối thì quay lại ảnh đầu, và ngược lại
@@ -257,7 +262,7 @@ function act(a, d, el) {
   } else if (a == "goAlbum") {
     albumSel = "";
     const photoIndex = C.photos.findIndex((p) => p.date == d.k),
-      perSpread = 1;
+      perSpread = 2;
     albumPage = photoIndex < 0 ? 0 : Math.floor(photoIndex / perSpread);
     albumFlip = null;
     albumOpening = true;

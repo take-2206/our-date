@@ -354,6 +354,7 @@
         // this guard, clicks in the form bubble to the backdrop action and
         // clear feelingDraft before the form can submit.
         if (el.matches('.feeling-reason-modal') && e.target.closest('[role="dialog"]')) return;
+        if (el.matches('.ab-peek') && e.target.closest('[data-stop]')) return;
         act(el.dataset.a, el.dataset, el);
         // Nút "Chơi lại" của game ném: act() đã reset máy này, báo thêm cho máy kia reset theo
         if (el.dataset.a == 'throwReset' && typeof throwSend === 'function') throwSend('throwReset', {});
@@ -658,6 +659,7 @@
           if (e.key == 'ArrowRight') return act('pvGo', { d: 1 }, document.body);
         }
         if (e.key == 'Escape') {
+          albumPeek = null;
           modal = false;
           pmod = false;
           smod = false;
